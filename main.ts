@@ -44,7 +44,7 @@ const books: Book[] = [
 
 let nextId = 4; // 下一个ID
 
-const app = new Hono();
+export const app = new Hono();
 
 // 中间件：记录请求日志
 app.use("*", async (c, next) => {
@@ -313,4 +313,4 @@ console.log(`  PUT    /books/:id     - 更新图书`);
 console.log(`  DELETE /books/:id     - 删除图书`);
 console.log(`  GET    /stats         - 查看统计信息`);
 
-export default app.fetch;
+Deno.serve(app.fetch);

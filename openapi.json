@@ -11,7 +11,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost:3000",
+      "url": "http://localhost:8000/api/v2/book_management_service",
       "description": "本地开发服务器"
     }
   ],
