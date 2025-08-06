@@ -1,0 +1,44 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@std/assert@1": "1.0.13",
+    "jsr:@std/internal@^1.0.6": "1.0.10"
+  },
+  "jsr": {
+    "@std/assert@1.0.13": {
+      "integrity": "ae0d31e41919b12c656c742b22522c32fb26ed0cba32975cb0de2a273cb68b29",
+      "dependencies": [
+        "jsr:@std/internal"
+      ]
+    },
+    "@std/internal@1.0.10": {
+      "integrity": "e3be62ce42cab0e177c27698e5d9800122f67b766a0bea6ca4867886cbde8cf7"
+    }
+  },
+  "redirects": {
+    "https://esm.sh/hono": "https://esm.sh/hono@4.8.9"
+  },
+  "remote": {
+    "https://esm.sh/hono@4.8.9": "a8b024c7c6f0faf015d76973544b3d20e2e99ccc971f5a736a6f379d364b92dc",
+    "https://esm.sh/hono@4.8.9/denonext/dist/compose.mjs": "d8956327870fafab723e8e47aac0ad064231438dd4ee6f0df8879fe69c5b8bd1",
+    "https://esm.sh/hono@4.8.9/denonext/dist/context.mjs": "2a399e71750b3d183737214b66deffc478fe0ea63294049963a76a31cd0db883",
+    "https://esm.sh/hono@4.8.9/denonext/dist/hono.mjs": "7cad9be41d0983f8107fff6bd3c9357f0cc2ab8371352f243fa40b4392a244ef",
+    "https://esm.sh/hono@4.8.9/denonext/dist/request/constants.mjs": "eefd77e619ea03975eb7cbfd70941ae7d007aa94085dbc1dd47b6629044f7dcd",
+    "https://esm.sh/hono@4.8.9/denonext/dist/utils/body.mjs": "8498d11506937f48408f3eeb7da50c2c5047eb644f393a529458ba6e7c89c468",
+    "https://esm.sh/hono@4.8.9/denonext/dist/utils/constants.mjs": "f6bb3f217bd95b2c4d024dcf29ced59fa0044ab22151fdad853ab06054663be8",
+    "https://esm.sh/hono@4.8.9/denonext/dist/utils/html.mjs": "98ca261c2d3f38cb81a7c1ce5c39b447015f982eb46709c86710053096ac341e",
+    "https://esm.sh/hono@4.8.9/denonext/dist/utils/url.mjs": "49bee518ec2f15eb88862a4edb148f477e6d5ab3c952e84f7ec9c949af281d7f",
+    "https://esm.sh/hono@4.8.9/denonext/hono-base.mjs": "a541028b42ed5cfd9b42730a37e9b5276f374bc4734754d3e3ae0eacfa78227d",
+    "https://esm.sh/hono@4.8.9/denonext/hono.mjs": "76f9b7a6ccdb94ed91c19d0d1dd56af7006807b264174140b9133b591eb3c60e",
+    "https://esm.sh/hono@4.8.9/denonext/request.mjs": "f24e50fb7914c1d682708f9b02a37b7fa153b58aef62769816761e6e08e69d84",
+    "https://esm.sh/hono@4.8.9/denonext/router.mjs": "d261552b4b5563a13f68c6ecac3b93970fd295c48909e92176ce90458e8e9490",
+    "https://esm.sh/hono@4.8.9/denonext/router/reg-exp-router.mjs": "215aa858ae7c2c6d6dea7b26337613832e906637c745ea918a4c9279aadfbe3f",
+    "https://esm.sh/hono@4.8.9/denonext/router/smart-router.mjs": "a5903a0edf0f2d64a76f8b9a2b49f0779ba42e629d400909466f6ff91cee5c6c",
+    "https://esm.sh/hono@4.8.9/denonext/router/trie-router.mjs": "a4b9b909882d246b55c1835ebabc18798365ff783ed9e4a522cb14e2803aa24b"
+  },
+  "workspace": {
+    "dependencies": [
+      "jsr:@std/assert@1"
+    ]
+  }
+}

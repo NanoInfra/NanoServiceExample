@@ -1,0 +1,10 @@
+{
+  "name": "book_management_service",
+  "jwt_check": false,
+  "permissions": {
+    "read": [],
+    "write": [],
+    "env": [],
+    "run": []
+  }
+}

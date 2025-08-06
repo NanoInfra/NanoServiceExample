@@ -1,0 +1,13 @@
+{
+  "tasks": {
+    "dev": "deno run --watch main.ts",
+    "bundle": "deno bundle ./main.ts -o ./main.js"
+  },
+  "unstable": [
+    "worker-options"
+  ],
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1",
+    "hono": "https://esm.sh/hono"
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "图书管理系统 API",
+    "description": "一个简单的图书管理系统，提供完整的 CRUD 操作，适合初学者学习使用",
+    "version": "1.0.0",
+    "contact": {
+      "name": "图书管理系统",
+      "email": "admin@bookstore.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "本地开发服务器"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "获取API说明",
+        "description": "返回API的基本信息和可用端点列表",
+        "responses": {
+          "200": {
+            "description": "API说明信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "欢迎使用图书管理系统 API"
+                    },
+                    "endpoints": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/books": {
+      "get": {
+        "summary": "获取所有图书",
+        "description": "获取图书列表，支持按类别和可用性过滤",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "description": "按类别过滤图书",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "编程"
+            }
+          },
+          {
+            "name": "available",
+            "in": "query",
+            "description": "按可用性过滤图书",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"],
+              "example": "true"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取图书列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "添加新图书",
+        "description": "向系统中添加一本新图书",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "图书添加成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/books/{id}": {
+      "get": {
+        "summary": "获取指定图书",
+        "description": "根据图书ID获取图书详细信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "图书ID",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取图书信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "无效的图书ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "图书不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "更新图书信息",
+        "description": "更新指定图书的信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "图书ID",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookUpdateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "图书更新成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "图书不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "删除图书",
+        "description": "从系统中删除指定的图书",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "图书ID",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "图书删除成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "无效的图书ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "图书不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/books/search": {
+      "get": {
+        "summary": "搜索图书",
+        "description": "根据关键词搜索图书（支持标题、作者、ISBN、类别搜索）",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "搜索关键词",
+            "schema": {
+              "type": "string",
+              "example": "JavaScript"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "搜索成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "缺少搜索关键词",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "summary": "获取统计信息",
+        "description": "获取图书管理系统的统计信息，包括总数、可用数量、分类等",
+        "responses": {
+          "200": {
+            "description": "统计信息获取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Book": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "author",
+          "isbn",
+          "publishYear",
+          "category",
+          "available"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "图书唯一标识符",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "图书标题",
+            "example": "JavaScript高级程序设计"
+          },
+          "author": {
+            "type": "string",
+            "description": "作者",
+            "example": "Matt Frisbie"
+          },
+          "isbn": {
+            "type": "string",
+            "description": "国际标准书号",
+            "example": "978-7-115-54506-6"
+          },
+          "publishYear": {
+            "type": "integer",
+            "description": "出版年份",
+            "example": 2020
+          },
+          "category": {
+            "type": "string",
+            "description": "图书分类",
+            "example": "编程"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "是否可借阅",
+            "example": true
+          }
+        }
+      },
+      "BookInput": {
+        "type": "object",
+        "required": ["title", "author", "isbn", "publishYear", "category"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "图书标题",
+            "example": "JavaScript高级程序设计"
+          },
+          "author": {
+            "type": "string",
+            "description": "作者",
+            "example": "Matt Frisbie"
+          },
+          "isbn": {
+            "type": "string",
+            "description": "国际标准书号",
+            "example": "978-7-115-54506-6"
+          },
+          "publishYear": {
+            "type": "integer",
+            "description": "出版年份",
+            "example": 2020
+          },
+          "category": {
+            "type": "string",
+            "description": "图书分类",
+            "example": "编程"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "是否可借阅（可选，默认为true）",
+            "example": true
+          }
+        }
+      },
+      "BookUpdateInput": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "图书标题",
+            "example": "JavaScript高级程序设计（第4版）"
+          },
+          "author": {
+            "type": "string",
+            "description": "作者",
+            "example": "Matt Frisbie"
+          },
+          "isbn": {
+            "type": "string",
+            "description": "国际标准书号",
+            "example": "978-7-115-54506-6"
+          },
+          "publishYear": {
+            "type": "integer",
+            "description": "出版年份",
+            "example": 2020
+          },
+          "category": {
+            "type": "string",
+            "description": "图书分类",
+            "example": "编程"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "是否可借阅",
+            "example": false
+          }
+        }
+      },
+      "BookResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "example": "图书添加成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Book"
+          }
+        }
+      },
+      "BookListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "count": {
+            "type": "integer",
+            "description": "返回的图书数量",
+            "example": 3
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Book"
+            }
+          }
+        }
+      },
+      "StatsResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "totalBooks": {
+                "type": "integer",
+                "description": "图书总数",
+                "example": 10
+              },
+              "availableBooks": {
+                "type": "integer",
+                "description": "可借阅图书数量",
+                "example": 8
+              },
+              "borrowedBooks": {
+                "type": "integer",
+                "description": "已借出图书数量",
+                "example": 2
+              },
+              "categories": {
+                "type": "array",
+                "description": "所有图书分类",
+                "items": {
+                  "type": "string"
+                },
+                "example": ["编程", "计算机科学", "软件工程"]
+              },
+              "categoriesCount": {
+                "type": "integer",
+                "description": "分类总数",
+                "example": 3
+              }
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "error": {
+            "type": "string",
+            "example": "无效的图书ID"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "books",
+      "description": "图书管理相关接口"
+    },
+    {
+      "name": "stats",
+      "description": "统计信息接口"
+    }
+  ]
+}
